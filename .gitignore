@@ -1,0 +1,12 @@
+# Android
+*.iml
+.gradle/
+local.properties
+android/.gradle/
+android/app/build/
+android/build/
+android/*.log
+# macOS / editor
+.DS_Store
+.idea/
+*.swp

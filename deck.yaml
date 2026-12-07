@@ -1,0 +1,115 @@
+# Note9 Deck 정의 - 버튼 1개 = 아이콘 + HID 키 + Hyprland 명령
+# 아이콘은 Android Vector Drawable 이름과 매핑된다
+# 출처: NOTE9-DECK-MASTER-FOR-MUSE-SAFE.md §4 원본 그대로
+# 실제 값으로 채움 (2026-12-05, 노트북에서 확인). 주의: 이 파일은 PRIVATE 레포용이다.
+# 공개 레포 동기화 전에는 반드시 플레이스홀더(AA:BB:CC:DD:EE:FF 등)로 되돌릴 것.
+deck:
+  id: note9_main
+  layout: 3x3
+  pages:
+    - id: system
+      name: 시스템 덱
+      buttons:
+        - id: screenshot_full
+          label: 전체
+          icon: ic_screenshot_full
+          color: "#2ECC71"
+          hid_key: F13
+          hyprland: "exec, ~/note9-deck/scripts/screenshot-full.sh"
+          press: tap
+        - id: screenshot_area
+          label: 영역
+          icon: ic_screenshot_area
+          color: "#3498DB"
+          hid_key: F14
+          hyprland: "exec, ~/note9-deck/scripts/screenshot-area.sh"
+          press: tap
+        - id: mute_toggle
+          label: 뮤트
+          icon: ic_mute
+          color: "#E67E22"
+          hid_key: F15
+          hyprland: "exec, ~/note9-deck/scripts/mute-toggle.sh"
+          press: tap
+          toggle: true
+          feedback_gatt: true
+        - id: volume_down
+          label: 볼륨-
+          icon: ic_volume_down
+          color: "#9B59B6"
+          hid_key: F16
+          hyprland: "exec, ~/note9-deck/scripts/volume-down.sh"
+          press: tap
+          hold_repeat: true
+        - id: volume_up
+          label: 볼륨+
+          icon: ic_volume_up
+          color: "#9B59B6"
+          hid_key: F17
+          hyprland: "exec, ~/note9-deck/scripts/volume-up.sh"
+          press: tap
+          hold_repeat: true
+        - id: lock
+          label: 잠금
+          icon: ic_lock
+          color: "#2980B9"
+          hid_key: F18
+          hyprland: "exec, hyprlock"
+          press: tap
+        - id: suspend
+          label: 절전
+          icon: ic_sleep
+          color: "#34495E"
+          hid_key: F19
+          hyprland: "exec, systemctl suspend"
+          press: long_press_1s
+        - id: poweroff
+          label: 종료
+          icon: ic_power
+          color: "#E74C3C"
+          hid_key: F20
+          hyprland: "exec, ~/note9-deck/scripts/poweroff-delayed.sh"
+          press: long_press_1_5s
+        - id: drawing_fullscreen
+          label: 드로잉
+          icon: ic_pen
+          color: "#1ABC9C"
+          hid_key: NONE
+          action: ui_toggle_drawing_fullscreen
+          press: tap
+
+drawing:
+  mode: split
+  split_ratio: 0.40  # 상단 덱 40%, 하단 캔버스 60%
+  mapping: absolute
+  pressure_curve: "pow(p, 1.3)"
+  pen_button: right_click  # 또는 eraser_toggle
+  hover: cursor_only
+
+
+relay:
+  enabled: true
+  mode: auto  # auto | deck_only | relay_only
+  target:
+    name: "ZBook"
+    mac: "XX:XX:XX:XX:XX:XX"  # 노트북 WiFi MAC (WoWLAN 대상, 2026-12-05 확인)
+    # 유선 MAC XX:XX:XX:XX:XX:XX는 랜선을 안 써서 WoL 대상이 아님
+    ip: "192.168.X.X"  # 참고용(DHCP라 바뀔 수 있음), WoL은 MAC으로 보냄
+    tailscale_ip: "100.X.X.X"  # 노트북 Tailscale IP (2026-12-05 확인)
+  trigger:
+    auto_on_charging: true  # 60초 이상 지속 + 배터리 85% 미만 + 집 WiFi일 때만 전환, 충전기 깜빡임 방지용 디바운스
+    auto_on_home_wifi: true
+    home_wifi_ssid: "YOUR_SSID"  # 집 WiFi SSID (2026-12-05 확인)
+    manual_toggle_button: true
+  wol:
+    broadcast: "255.255.255.255"
+    port: 9
+    packet: "FF*6 + MAC*16 = 102 bytes"
+    retry: 3
+    retry_interval_sec: 5
+  security:
+    allow_only_tailscale: true
+    allow_only_main_phone: true
+  ui:
+    show_laptop_status: true  # 덱 UI에 노트북 ON/OFF 표시
+    show_last_wake_time: true

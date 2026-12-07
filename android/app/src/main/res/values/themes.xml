@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Note9Deck" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#1ABC9C</item>
+        <item name="colorPrimaryDark">#16A085</item>
+        <item name="colorAccent">#1ABC9C</item>
+    </style>
+</resources>
